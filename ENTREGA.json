@@ -1,0 +1,32 @@
+{
+  "alcance": "presentacion",
+  "estadoVersion": "publicado",
+  "preparadoEl": "2026-10-08T21:15:13.919Z",
+  "contenidoSHA256": "da98faab775a05e09a6aba6f574c3f0d4a548d5fef34d896ab3730fbd1b40b89",
+  "archivos": [
+    "PRODUCT.md",
+    "README.md",
+    "package.json",
+    "package-lock.json",
+    "next.config.ts",
+    "next-env.d.ts",
+    "tsconfig.json",
+    "eslint.config.mjs",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "vercel.json",
+    ".gitignore",
+    ".vercelignore"
+  ],
+  "carpetas": [
+    "src",
+    "public",
+    "content",
+    "scripts",
+    "tests"
+  ],
+  "build": "npm run build:presentacion",
+  "salida": "out",
+  "desplegado": false,
+  "nota": "No contiene node_modules, out, respaldos, archivos de entorno, documentos editoriales privados ni resultados de pruebas. Versión aprobada para presentación sin fines comerciales; validación técnica y editorial de presentación activa."
+}
