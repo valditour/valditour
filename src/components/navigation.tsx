@@ -1,0 +1,6 @@
+'use client';
+import BrandWordmark from './brand-wordmark';
+import Link from 'next/link';import {usePathname} from 'next/navigation';
+import {Compass,MapPin,Route,CalendarDays,Heart,Waves} from 'lucide-react';
+const items=[{href:'/',label:'Inicio',Icon:Compass},{href:'/explorar/',label:'Explorar',Icon:MapPin},{href:'/rutas/',label:'Rutas',Icon:Route},{href:'/eventos/',label:'Eventos',Icon:CalendarDays}];
+export function Navigation(){const path=usePathname();return <><header className="site-header"><div className="header-inner"><Link href="/" className="brand" aria-label="Valditour, inicio"><Waves size={30} strokeWidth={2}/><BrandWordmark/></Link><nav className="desktop-nav" aria-label="Principal">{items.map(({href,label})=><Link key={href} href={href} aria-current={path===href||(href!=='/'&&path.startsWith(href))?'page':undefined}>{label}</Link>)}</nav><Link className="icon-button header-favorites" href="/favoritos/" aria-label="Ver favoritos"><Heart size={21}/><span className="favorites-label">Favoritos</span></Link><span className="demo-tag">MVP</span></div></header><nav className="mobile-nav" aria-label="Principal móvil">{items.map(({href,label,Icon})=><Link key={href} href={href} aria-current={path===href||(href!=='/'&&path.startsWith(href))?'page':undefined}><Icon size={21}/><span>{label}</span></Link>)}</nav></>;}

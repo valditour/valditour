@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="loading-state" role="status" aria-live="polite"><h2>Cargando contenido…</h2><p>Estamos preparando la siguiente vista.</p><div className="skeleton" aria-hidden="true"/></div>;}

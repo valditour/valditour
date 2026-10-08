@@ -1,0 +1,4 @@
+import Link from 'next/link';import {Route,ArrowRight} from 'lucide-react';import {routes} from '../../repositories/content';import {RouteCard} from '../../components/ui';
+import InfoCard from '../../components/info-card';
+export const metadata={title:'Propuestas de ruta'};
+export default function Page(){return <><div className="page-heading"><div><h1>Valdivia, parada a parada.</h1><p>Encuentra una idea de paseo según lo que te gusta.</p></div><Link className="button" href="/planificar/"><Route size={18}/>Ayúdame a elegir<ArrowRight size={18}/></Link></div><div className="section-title"><h2>Propuestas de paseo</h2><InfoCard title="Propuestas de paseo"><p>Los lugares son reales. Todavía falta comprobar tiempos, conexiones y condiciones de visita. Puedes conocer las paradas; no se presentan como itinerarios viables.</p></InfoCard></div><div className="route-list">{routes().map(r=><RouteCard key={r.id} route={r}/>)}</div></>;}
