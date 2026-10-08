@@ -1,0 +1,65 @@
+{
+  "estado": "presentacion_publicada",
+  "fecha": "2026-10-08",
+  "versionContrato": "2.0.0",
+  "registros": {
+    "lugares": 20,
+    "eventos": 16,
+    "rutasBorrador": 3,
+    "zonas": 4
+  },
+  "publicados": {
+    "lugares": 20,
+    "eventos": 16,
+    "rutas": 3
+  },
+  "listaParaPublicarM0": false,
+  "pendientes": [
+    "Revisión y publicación editorial de la selección mínima M0",
+    "Fotografías autorizadas, coordenadas de entrada e indicaciones de acceso",
+    "Confirmación operativa de accesos y horarios; siete conexiones y tres regresos tienen estimaciones cartográficas y diez visitas tienen referencias o presupuestos explícitos",
+    "Verificación operativa y retorno si se incorpora a una ruta",
+    "Designar operador definitivo y confirmar relación institucional",
+    "Repositorio, CI y alojamiento público",
+    "Pruebas con personas, lector de pantalla, dispositivos reales y Lighthouse"
+  ],
+  "alcanceValidacion": "Contraste documental completo, correcciones aplicadas y estimaciones separadas de datos operativos. Los horarios ausentes o contradictorios siguen identificados. La validación técnica no acredita puertas verificadas, disponibilidad, permisos de imagen ni viabilidad automática de las rutas.",
+  "versionContenido": "2026-10-07.7",
+  "responsablesEditoriales": [
+    {
+      "id": "editorial",
+      "personaAsignada": "Equipo de Valdi Tour"
+    },
+    {
+      "id": "verificacion",
+      "personaAsignada": "Equipo de Valdi Tour"
+    },
+    {
+      "id": "publicacion",
+      "personaAsignada": "Equipo de Valdi Tour"
+    }
+  ],
+  "contactoCorrecciones": "valditour11@gmail.com",
+  "contrasteCompleto": {
+    "lugaresRevisados": 20,
+    "eventosRevisados": 16,
+    "rutasRevisadas": 3,
+    "conexionesConsultadas": 7,
+    "regresosConsultados": 3,
+    "tiemposTotalesOperativosVerificados": 0,
+    "informe": "docs/validacion/verificacion-completa-2026-10-07/informe-final.md"
+  },
+  "alcancePublicacion": "presentacion_sin_fines_comerciales",
+  "listaParaPublicarPresentacion": true,
+  "publicadosParaPresentacion": {
+    "lugares": 20,
+    "eventos": 16,
+    "rutas": 3
+  },
+  "manifiestoPublicacion": "content/presentacion.json",
+  "publicadosOperativos": {
+    "lugares": 0,
+    "eventos": 0,
+    "rutas": 0
+  }
+}

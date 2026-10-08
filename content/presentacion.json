@@ -1,0 +1,58 @@
+{
+  "estado": "publicado",
+  "alcance": "presentacion",
+  "fecha": "2026-10-08",
+  "sinFinesComerciales": true,
+  "objetivos": [
+    "Presentar el MVP de Valditour a un grupo pequeño y recoger comentarios.",
+    "Demostrar descubrimiento de lugares, agenda y propuestas de paseo en móvil y escritorio.",
+    "Validar comprensión, navegación y utilidad antes de decidir una evolución posterior."
+  ],
+  "seleccion": {
+    "lugares": [
+      "feria-fluvial",
+      "jardin-botanico",
+      "parque-saval",
+      "parque-urbano-el-bosque",
+      "museo-telecomunicaciones",
+      "submarino-obrien",
+      "teatro-cervantes",
+      "torreon-canelos",
+      "castillo-niebla",
+      "parque-oncol",
+      "punta-curinanco",
+      "playa-curinanco",
+      "castillo-corral",
+      "reserva-costera-valdiviana",
+      "kunstmann",
+      "entrelagos",
+      "el-regreso",
+      "hotel-naguilan",
+      "hotel-melillanca",
+      "hotel-villa-del-rio"
+    ],
+    "eventos": [
+      "fic-2026",
+      "bafuach-2026",
+      "trenes-2026",
+      "tryo-mistral-2026",
+      "ainil-2026",
+      "araucania-2026",
+      "bafona-2026",
+      "zarzuela-2026",
+      "etape-2026",
+      "para-araucania-2026",
+      "ironman-2026",
+      "fluvial-comedor-2026",
+      "fluvial-brigida-2026",
+      "fluvialito-2026",
+      "fluvial-cister-2026",
+      "ironman-703-2026"
+    ],
+    "rutas": [
+      "centro-patrimonio-sabores",
+      "naturaleza-urbana",
+      "costa-patrimonio-paisaje"
+    ]
+  }
+}

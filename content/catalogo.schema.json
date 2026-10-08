@@ -1,0 +1,2194 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "versionContrato": {
+      "enum": [
+        "2.0.0"
+      ]
+    },
+    "versionContenido": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preparadoEl": {
+      "type": "string",
+      "format": "date"
+    },
+    "proposito": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reloj": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "modo": {
+          "enum": [
+            "actual",
+            "demostracion"
+          ]
+        },
+        "zonaHoraria": {
+          "enum": [
+            "America/Santiago"
+          ]
+        },
+        "fechaDemo": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agendaDesde": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "modo",
+        "zonaHoraria",
+        "fechaDemo",
+        "agendaDesde"
+      ]
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/source"
+      }
+    },
+    "zonas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/zone"
+      }
+    },
+    "lugares": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/place"
+      }
+    },
+    "eventos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/event"
+      }
+    },
+    "gruposEventos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fuenteIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "mostrarComoEventoAdicional": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "nombre",
+          "fuenteIds",
+          "mostrarComoEventoAdicional"
+        ]
+      }
+    },
+    "rutas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/route"
+      }
+    },
+    "trayectos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/trip"
+      }
+    },
+    "transportes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/transport"
+      }
+    },
+    "feriados": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coberturaDesde": {
+          "type": "string",
+          "format": "date"
+        },
+        "coberturaHasta": {
+          "type": "string",
+          "format": "date"
+        },
+        "territorio": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coberturaExtraordinariosLocales": {
+          "type": "boolean"
+        },
+        "consultadoEl": {
+          "type": "string",
+          "format": "date"
+        },
+        "fuenteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "fechas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "fecha": {
+                "type": "string",
+                "format": "date"
+              },
+              "nombre": {
+                "type": "string",
+                "minLength": 1
+              },
+              "irrenunciable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "fecha",
+              "nombre",
+              "irrenunciable"
+            ]
+          }
+        }
+      },
+      "required": [
+        "coberturaDesde",
+        "coberturaHasta",
+        "territorio",
+        "coberturaExtraordinariosLocales",
+        "consultadoEl",
+        "fuenteIds",
+        "fechas"
+      ]
+    },
+    "gestionEditorial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "personaAsignada": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "personaAsignada"
+            ]
+          }
+        },
+        "contactoCorrecciones": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accionInformarErrorHabilitada": {
+          "type": "boolean"
+        },
+        "revisionesDias": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "descripcion": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "horarios": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "precios": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "afiliacion": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "eventos": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "descripcion",
+            "horarios",
+            "precios",
+            "afiliacion",
+            "eventos"
+          ]
+        },
+        "eventosRevisarHorasAntes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cierresExcepcionalesRevisarAntesDeRuta": {
+          "type": "boolean"
+        },
+        "nota": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "roles",
+        "contactoCorrecciones",
+        "accionInformarErrorHabilitada",
+        "revisionesDias",
+        "eventosRevisarHorasAntes",
+        "cierresExcepcionalesRevisarAntesDeRuta",
+        "nota"
+      ]
+    },
+    "historialCambios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/change"
+      }
+    },
+    "redirecciones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/redirect"
+      }
+    },
+    "candidatosReserva": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/candidate"
+      }
+    }
+  },
+  "required": [
+    "versionContrato",
+    "versionContenido",
+    "preparadoEl",
+    "proposito",
+    "reloj",
+    "fuentes",
+    "zonas",
+    "lugares",
+    "eventos",
+    "gruposEventos",
+    "rutas",
+    "trayectos",
+    "transportes",
+    "feriados",
+    "gestionEditorial",
+    "historialCambios",
+    "redirecciones",
+    "candidatosReserva"
+  ],
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Contrato editorial Valditour 2.0.0",
+  "definitions": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "origen": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consultadaEl": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "origen",
+        "consultadaEl"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "estadoPublicacion": {
+          "enum": [
+            "borrador",
+            "publicado",
+            "retirado"
+          ]
+        },
+        "calidadDato": {
+          "enum": [
+            "fuente_consultada",
+            "confirmado_operador",
+            "propuesta_editorial",
+            "demostrativo"
+          ]
+        },
+        "fuenteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "consultadoEl": {
+          "type": "string",
+          "format": "date"
+        },
+        "actualizadoEl": {
+          "type": "string",
+          "format": "date"
+        },
+        "revisarAntesDe": {
+          "type": "string",
+          "format": "date"
+        },
+        "responsableRol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pendientes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "estadoPublicacion",
+        "calidadDato",
+        "fuenteIds",
+        "consultadoEl",
+        "actualizadoEl",
+        "revisarAntesDe",
+        "responsableRol",
+        "pendientes"
+      ]
+    },
+    "zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nombre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "descripcion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sectores": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "nombre",
+        "descripcion",
+        "sectores"
+      ]
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inicio": {
+          "type": "string",
+          "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "fin": {
+          "type": "string",
+          "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "finDiaSiguiente": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "inicio",
+        "fin",
+        "finDiaSiguiente"
+      ]
+    },
+    "season": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "etiquetaPublicada": {"type": "string", "minLength": 1},
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "desdeMesDia": {
+          "type": "string",
+          "pattern": "^\\d{2}-\\d{2}$"
+        },
+        "hastaMesDia": {
+          "type": "string",
+          "pattern": "^\\d{2}-\\d{2}$"
+        },
+        "diasISO": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "uniqueItems": true
+        },
+        "tramos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/segment"
+          }
+        },
+        "fuenteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "desdeMesDia",
+        "hastaMesDia",
+        "diasISO",
+        "tramos",
+        "fuenteIds"
+      ]
+    },
+    "exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fechaDesde": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fechaHasta": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mesDiaAnual": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "accion": {
+          "enum": [
+            "cerrado",
+            "horario_especial",
+            "apertura_excepcional"
+          ]
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alcance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tramos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/segment"
+          }
+        },
+        "fuenteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "consultadoEl": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "id",
+        "fechaDesde",
+        "fechaHasta",
+        "mesDiaAnual",
+        "accion",
+        "motivo",
+        "alcance",
+        "tramos",
+        "fuenteIds",
+        "consultadoEl"
+      ]
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "filasPublicadas": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "properties": {"etiqueta": {"type": "string", "minLength": 1}, "texto": {"type": "string", "minLength": 1}},
+            "required": ["etiqueta", "texto"]
+          }
+        },
+        "referenciaGoogle": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "uso": {"enum": ["referencia", "contraste", "sin_horario"]},
+            "texto": {"type": "string", "minLength": 1},
+            "consultadoEl": {"type": "string", "format": "date"},
+            "fuenteIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+          },
+          "required": ["uso", "texto", "consultadoEl", "fuenteIds"]
+        },
+        "zonaHoraria": {
+          "enum": [
+            "America/Santiago"
+          ]
+        },
+        "temporadas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/season"
+          }
+        },
+        "politicaFeriados": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "estado": {
+              "enum": [
+                "por_confirmar",
+                "cierra",
+                "cierra_irrenunciables",
+                "mantiene_horario",
+                "horario_especial"
+              ]
+            },
+            "fuenteIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "consultadoEl": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "estado",
+            "fuenteIds",
+            "consultadoEl"
+          ]
+        },
+        "excepciones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/exception"
+          }
+        },
+        "ultimoIngreso": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "textoPublicado": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fuenteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "revisarAntesDe": {
+          "type": "string",
+          "format": "date"
+        },
+        "observaciones": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "requiereConfirmacion": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "zonaHoraria",
+        "temporadas",
+        "politicaFeriados",
+        "excepciones",
+        "ultimoIngreso",
+        "textoPublicado",
+        "fuenteIds",
+        "revisarAntesDe"
+      ]
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "concepto": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grupo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "importe": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "moneda": {
+          "enum": [
+            "CLP"
+          ]
+        },
+        "unidad": {
+          "enum": [
+            "persona",
+            "consumo",
+            "habitacion_noche",
+            "persona_noche",
+            "trayecto",
+            "aporte_voluntario",
+            "otra"
+          ]
+        },
+        "ocupacion": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "condiciones": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fechaReferencia": {
+          "type": "string",
+          "format": "date"
+        },
+        "fuenteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "concepto",
+        "grupo",
+        "importe",
+        "moneda",
+        "unidad",
+        "ocupacion",
+        "condiciones",
+        "fechaReferencia",
+        "fuenteIds"
+      ]
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+        "properties": {
+          "variantes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ruta": {"type": "string", "minLength": 1},
+                "ancho": {"type": "integer", "minimum": 1},
+                "alto": {"type": "integer", "minimum": 1}
+              },
+              "required": ["ruta", "ancho", "alto"]
+            }
+          },
+          "ruta": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origenURL": {
+          "type": "string",
+          "format": "uri"
+        },
+        "credito": {
+          "type": "string",
+          "minLength": 1
+        },
+        "textoAlternativo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "licencia": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "permiso": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "ruta",
+        "origenURL",
+        "credito",
+        "textoAlternativo",
+        "licencia",
+        "permiso"
+      ],
+      "anyOf": [
+        {
+          "properties": {
+            "licencia": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "permiso": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "contact": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "telefono": {
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "minLength": 1
+        },
+        "web": {
+          "type": "string",
+          "format": "uri"
+        },
+        "fuente": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "caracteristica": {
+          "type": "string",
+          "minLength": 1
+        },
+        "estado": {
+          "enum": [
+            "si",
+            "no",
+            "no_informado"
+          ]
+        },
+        "detalle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fuenteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "consultadoEl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "caracteristica",
+        "estado",
+        "detalle",
+        "fuenteIds",
+        "consultadoEl"
+      ]
+    },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nombre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "categoria": {
+          "enum": [
+            "naturaleza",
+            "patrimonio",
+            "gastronomia",
+            "alojamiento"
+          ]
+        },
+        "subtipo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zonaId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sector": {
+          "type": "string",
+          "minLength": 1
+        },
+        "comuna": {
+          "type": "string",
+          "minLength": 1
+        },
+        "descripcion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ubicacion": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "referenciaPublicada": {
+              "type": "string",
+              "minLength": 1
+            },
+            "entradaCoordenadas": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "lat": {
+                      "type": "number",
+                      "minimum": -90,
+                      "maximum": 90
+                    },
+                    "lng": {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180
+                    },
+                    "fuenteIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    },
+                    "consultadoEl": {
+                      "type": "string",
+                      "format": "date"
+                    }
+                  },
+                  "required": [
+                    "lat",
+                    "lng",
+                    "fuenteIds",
+                    "consultadoEl"
+                  ]
+                }
+              ]
+            },
+            "fuenteIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "referenciaPublicada",
+            "entradaCoordenadas",
+            "fuenteIds"
+          ]
+        },
+        "acceso": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "indicaciones": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "condiciones": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "reservaPrevia": {
+              "enum": [
+                "si",
+                "no",
+                "por_confirmar"
+              ]
+            },
+            "transporteIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "fuenteIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "indicaciones",
+            "condiciones",
+            "reservaPrevia",
+            "transporteIds",
+            "fuenteIds"
+          ]
+        },
+        "horarios": {
+          "$ref": "#/definitions/schedule"
+        },
+        "precios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/price"
+          }
+        },
+        "contactoPublicado": {
+          "$ref": "#/definitions/contact"
+        },
+        "accesibilidad": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/accessibility"
+          }
+        },
+        "afiliacionCamara": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "estado": {
+              "enum": [
+                "sin_verificar",
+                "confirmado",
+                "no_afiliado",
+                "vencido"
+              ]
+            },
+            "institucion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fuenteIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "comprobadoEl": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "vigenteHasta": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "estado",
+            "institucion",
+            "fuenteIds",
+            "comprobadoEl",
+            "vigenteHasta"
+          ]
+        },
+        "duracionVisitaMin": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "imagenes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/image"
+          }
+        },
+        "editorial": {
+          "$ref": "#/definitions/review"
+        },
+        "registroSernaturPublicado": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "texto": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fuente": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "texto",
+                "fuente"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "nombre",
+        "categoria",
+        "subtipo",
+        "zonaId",
+        "sector",
+        "comuna",
+        "descripcion",
+        "ubicacion",
+        "acceso",
+        "horarios",
+        "precios",
+        "contactoPublicado",
+        "accesibilidad",
+        "afiliacionCamara",
+        "duracionVisitaMin",
+        "imagenes",
+        "editorial",
+        "registroSernaturPublicado"
+      ]
+    },
+    "eventDate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "precision": {
+          "enum": [
+            "solo_fecha",
+            "fecha_y_hora"
+          ]
+        },
+        "inicioFecha": {
+          "type": "string",
+          "format": "date"
+        },
+        "inicioHora": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finFecha": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finHora": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "zonaHoraria": {
+          "enum": [
+            "America/Santiago"
+          ]
+        },
+        "inicioInstante": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "finInstante": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "precision",
+        "inicioFecha",
+        "inicioHora",
+        "finFecha",
+        "finHora",
+        "zonaHoraria",
+        "inicioInstante",
+        "finInstante"
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tipo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "descripcion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "comuna": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zonaIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "lugarIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "recintoPublicado": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tipoUbicacion": {
+          "enum": [
+            "recinto",
+            "varias_sedes",
+            "por_confirmar"
+          ]
+        },
+        "fecha": {
+          "$ref": "#/definitions/eventDate"
+        },
+        "estadoEvento": {
+          "enum": [
+            "anunciado",
+            "programado",
+            "cancelado",
+            "reprogramado",
+            "finalizado"
+          ]
+        },
+        "programacion": {
+          "enum": [
+            "preliminar",
+            "publicada_en_fuente",
+            "confirmada_operador"
+          ]
+        },
+        "organizadorPublicado": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "grupoId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enlaceOficial": {
+          "type": "string",
+          "format": "uri"
+        },
+        "cambio": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fechaAnterior": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motivo": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "eventoSustitutoId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fuenteIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "fechaAnterior",
+            "motivo",
+            "eventoSustitutoId",
+            "fuenteIds"
+          ]
+        },
+        "precios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/price"
+          }
+        },
+        "imagenes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/image"
+          }
+        },
+        "editorial": {
+          "$ref": "#/definitions/review"
+        },
+        "nivelEvidencia": {
+          "enum": [
+            "publicacion_organizador",
+            "agenda_regional"
+          ]
+        },
+        "horariosPublicados": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "fecha": {
+                "type": "string",
+                "format": "date"
+              },
+              "hora": {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              "actividad": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fuenteIds": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "fecha",
+              "hora",
+              "actividad",
+              "fuenteIds"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "titulo",
+        "tipo",
+        "descripcion",
+        "comuna",
+        "zonaIds",
+        "lugarIds",
+        "recintoPublicado",
+        "tipoUbicacion",
+        "fecha",
+        "estadoEvento",
+        "programacion",
+        "organizadorPublicado",
+        "grupoId",
+        "enlaceOficial",
+        "cambio",
+        "precios",
+        "imagenes",
+        "editorial",
+        "nivelEvidencia"
+      ]
+    },
+    "stop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lugarId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "orden": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "visitaMin": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "alcanceVisita": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "lugarId",
+        "orden",
+        "visitaMin",
+        "alcanceVisita"
+      ]
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nombre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tipo": {
+          "enum": [
+            "curada",
+            "generada"
+          ]
+        },
+        "modoPrincipal": {
+          "enum": [
+            "a_pie",
+            "vehiculo"
+          ]
+        },
+        "descripcion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paradas": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/definitions/stop"
+          }
+        },
+        "trayectoIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "origenLugarId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "incluyeRegreso": {
+          "type": "boolean"
+        },
+        "tiempo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "visitasMin": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "trasladosMin": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "pausasMin": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "margenMin": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "regresoMin": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "totalMin": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "visitasMin",
+            "trasladosMin",
+            "pausasMin",
+            "margenMin",
+            "regresoMin",
+            "totalMin"
+          ]
+        },
+        "comercioAsociado": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "preferenciaOpcional": {
+              "type": "boolean"
+            },
+            "minimoSiSolicitado": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sociosVerificadosLugarIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "preferenciaOpcional",
+            "minimoSiSolicitado",
+            "sociosVerificadosLugarIds"
+          ]
+        },
+        "presupuesto": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "importeTotal": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "moneda": {
+              "enum": [
+                "CLP"
+              ]
+            },
+            "completo": {
+              "type": "boolean"
+            },
+            "nota": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "importeTotal",
+            "moneda",
+            "completo",
+            "nota"
+          ]
+        },
+        "advertencias": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "editorial": {
+          "$ref": "#/definitions/review"
+        },
+        "estimacionEditorial": {
+          "$ref": "#/definitions/routeEstimate"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "nombre",
+        "tipo",
+        "modoPrincipal",
+        "descripcion",
+        "paradas",
+        "trayectoIds",
+        "origenLugarId",
+        "incluyeRegreso",
+        "tiempo",
+        "comercioAsociado",
+        "presupuesto",
+        "advertencias",
+        "editorial"
+      ]
+    },
+    "trip": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origenLugarId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destinoLugarId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modo": {
+          "enum": [
+            "a_pie",
+            "vehiculo",
+            "transporte_publico",
+            "ferry"
+          ]
+        },
+        "duracionMin": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "restricciones": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "transporteId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fuenteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "consultadoEl": {
+          "type": "string",
+          "format": "date"
+        },
+        "revisarAntesDe": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "id",
+        "origenLugarId",
+        "destinoLugarId",
+        "modo",
+        "duracionMin",
+        "restricciones",
+        "transporteId",
+        "fuenteIds",
+        "consultadoEl",
+        "revisarAntesDe"
+      ]
+    },
+    "transport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tipo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origen": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destino": {
+          "type": "string",
+          "minLength": 1
+        },
+        "horarioPublicado": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ultimoServicioPublicado": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "precios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/price"
+          }
+        },
+        "contactoPublicado": {
+          "$ref": "#/definitions/contact"
+        },
+        "editorial": {
+          "$ref": "#/definitions/review"
+        }
+      },
+      "required": [
+        "id",
+        "tipo",
+        "origen",
+        "destino",
+        "horarioPublicado",
+        "ultimoServicioPublicado",
+        "precios",
+        "contactoPublicado",
+        "editorial"
+      ]
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entidad": {
+          "enum": [
+            "lugar",
+            "evento",
+            "ruta"
+          ]
+        },
+        "entidadId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fecha": {
+          "type": "string",
+          "format": "date"
+        },
+        "versionAnterior": {
+          "type": "string",
+          "minLength": 1
+        },
+        "versionNueva": {
+          "type": "string",
+          "minLength": 1
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fuenteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "entidad",
+        "entidadId",
+        "fecha",
+        "versionAnterior",
+        "versionNueva",
+        "motivo",
+        "fuenteIds"
+      ]
+    },
+    "redirect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entidad": {
+          "enum": [
+            "lugar",
+            "evento",
+            "ruta"
+          ]
+        },
+        "slugAnterior": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slugNuevo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "entidad",
+        "slugAnterior",
+        "slugNuevo",
+        "motivo"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fechaPublicada": {
+          "type": "string",
+          "format": "date"
+        },
+        "recinto": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fuentes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "nombre",
+        "fechaPublicada",
+        "recinto",
+        "fuentes",
+        "motivo"
+      ]
+    },
+    "estimatedConnection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "origenLugarId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "destinoLugarId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modo": {
+          "enum": [
+            "a_pie",
+            "vehiculo"
+          ]
+        },
+        "minutos": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "distanciaKm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "advertencia": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fuenteIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "origenLugarId",
+        "destinoLugarId",
+        "modo",
+        "minutos",
+        "distanciaKm",
+        "advertencia",
+        "fuenteIds"
+      ]
+    },
+    "routeEstimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "consultadoEl": {
+          "type": "string",
+          "format": "date"
+        },
+        "visitas": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "lugarId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minutos": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "alcance": {
+                "type": "string",
+                "minLength": 1
+              },
+              "base": {
+                "enum": [
+                  "promedio_operador",
+                  "guia_circuito",
+                  "presupuesto_editorial"
+                ]
+              },
+              "fuenteIds": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "lugarId",
+              "minutos",
+              "alcance",
+              "base",
+              "fuenteIds"
+            ]
+          }
+        },
+        "conexiones": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/definitions/estimatedConnection"
+          }
+        },
+        "regreso": {
+          "$ref": "#/definitions/estimatedConnection"
+        },
+        "visitasMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "trasladosMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pausasMin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "margenMin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "limitaciones": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "consultadoEl",
+        "visitas",
+        "conexiones",
+        "regreso",
+        "visitasMin",
+        "trasladosMin",
+        "pausasMin",
+        "margenMin",
+        "totalMin",
+        "limitaciones"
+      ]
+    }
+  }
+}
