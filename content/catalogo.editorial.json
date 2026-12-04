@@ -1,7 +1,7 @@
 {
   "versionContrato": "2.0.0",
-  "versionContenido": "2026-10-08.19",
-  "preparadoEl": "2026-10-06",
+  "versionContenido": "2026-12-04.1",
+  "preparadoEl": "2026-12-04",
   "proposito": "Preparación editorial para nueva implementación; ninguna ficha se publica automáticamente",
   "reloj": {
     "modo": "actual",
@@ -921,6 +921,12 @@
       "url": "https://www.registromuseoschile.cl/663/w3-article-119207.html",
       "origen": "Registro de Museos de Chile · ficha actualizada el 7 de abril de 2026",
       "consultadaEl": "2026-10-08"
+    },
+    {
+      "id": "caravanaCocaColaValdivia2026",
+      "url": "https://munivaldivia.cl/2026/12/02/municipio-confirma-horario-y-recorrido-de-la-caravana-navidena-coca-cola-y-encendido-del-arbol-de-navidad-en-valdivia/",
+      "origen": "Municipalidad de Valdivia · recorrido y horario, con confirmación municipal",
+      "consultadaEl": "2026-12-04"
     }
   ],
   "zonas": [
@@ -7043,6 +7049,78 @@
           ]
         }
       ]
+    },
+    {
+      "id": "caravana-coca-cola-valdivia-2026",
+      "slug": "caravana-coca-cola-valdivia-2026",
+      "titulo": "Caravana navideña Coca-Cola Zero Azúcar en Valdivia",
+      "tipo": "cultura",
+      "descripcion": "El afiche anuncia la caravana para el 4 de diciembre de 2026, de 20:30 a 22:30, con inicio y término en Parque Saval. Recorrido indicado: Parque Saval → Av. Manuel Agüero → Los Lingues → Av. Los Robles → Puente Pedro de Valdivia → Av. Alemania → Yungay → Chacabuco → Av. Arturo Prat → Av. Carlos Condell → Av. Ramón Picarte → Guillermo Henríquez → Maipú → O'Higgins → Carampangue → Av. Alemania → Puente Pedro de Valdivia → Av. Los Robles → Los Lingues → Av. Manuel Agüero → Parque Saval. El afiche advierte que la ruta y el horario pueden cambiar sin previo aviso.",
+      "comuna": "Valdivia",
+      "zonaIds": [
+        "isla-teja-torobayo",
+        "valdivia-urbana"
+      ],
+      "lugarIds": [
+        "parque-saval"
+      ],
+      "recintoPublicado": "Parque Saval y recorrido urbano por Valdivia",
+      "tipoUbicacion": "varias_sedes",
+      "fecha": {
+        "precision": "fecha_y_hora",
+        "inicioFecha": "2026-12-04",
+        "inicioHora": "20:30",
+        "finFecha": "2026-12-04",
+        "finHora": "22:30",
+        "zonaHoraria": "America/Santiago",
+        "inicioInstante": null,
+        "finInstante": null
+      },
+      "estadoEvento": "anunciado",
+      "programacion": "publicada_en_fuente",
+      "organizadorPublicado": "Coca-Cola zero azúcar",
+      "grupoId": null,
+      "enlaceOficial": "https://munivaldivia.cl/2026/12/02/municipio-confirma-horario-y-recorrido-de-la-caravana-navidena-coca-cola-y-encendido-del-arbol-de-navidad-en-valdivia/",
+      "cambio": {
+        "fechaAnterior": null,
+        "motivo": null,
+        "eventoSustitutoId": null,
+        "fuenteIds": []
+      },
+      "precios": [],
+      "imagenes": [
+        {
+          "ruta": "/images/eventos/caravana-coca-cola-valdivia-2026/cocacola.jpg",
+          "textoAlternativo": "Afiche de la caravana navideña Coca-Cola en Valdivia, con fecha, horario y recorrido desde y hacia Parque Saval.",
+          "credito": "Afiche proporcionado por el usuario.",
+          "licencia": null,
+          "permiso": "Uso de esta imagen en Valditour autorizado por el usuario al solicitar su incorporación el 4 de diciembre de 2026.",
+          "origenURL": "https://www.instagram.com/p/DgXrtWUERjB/?img_index=1",
+          "variantes": [
+            {
+              "ruta": "/images/eventos/caravana-coca-cola-valdivia-2026/cocacola.jpg",
+              "ancho": 768,
+              "alto": 960
+            }
+          ]
+        }
+      ],
+      "editorial": {
+        "estadoPublicacion": "borrador",
+        "calidadDato": "fuente_consultada",
+        "fuenteIds": [
+          "caravanaCocaColaValdivia2026"
+        ],
+        "consultadoEl": "2026-12-04",
+        "actualizadoEl": "2026-12-04",
+        "revisarAntesDe": "2026-12-04",
+        "responsableRol": "editorial",
+        "pendientes": [
+          "El afiche advierte que la ruta y el horario pueden cambiar sin previo aviso; confirmar antes de asistir.",
+          "Verificar con el organizador el tramo indicado como Guillermo Henríquez en el afiche; la cobertura local lo transcribe como Camilo Henríquez."
+        ]
+      },
+      "nivelEvidencia": "agenda_regional"
     }
   ],
   "gruposEventos": [
